@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Amber Rhino — Amazon PPC Launch &amp; Profitability Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Hanken+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#17120d; --bg-2:#1d160f; --surface:#241c13; --surface-2:#2c2217;
+    --border:#3a2c1d; --border-soft:#2c2217;
+    --amber:#d6a149; --amber-bright:#ecc06b; --amber-deep:#b07c2c;
+    --copper:#c46f40; --oxblood:#a84936; --sage:#8aa45f;
+    --cream:#f2e9da; --cream-dim:#c1b095; --cream-faint:#8a7a62;
+    --mono:'JetBrains Mono',monospace; --body:'Hanken Grotesk',sans-serif; --display:'Fraunces',serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg); color:var(--cream); font-family:var(--body);
+    font-size:16px; line-height:1.65; font-weight:400;
+    -webkit-font-smoothing:antialiased;
+    background-image:
+      radial-gradient(900px 500px at 80% -5%, rgba(214,161,73,.10), transparent 60%),
+      radial-gradient(700px 600px at -10% 30%, rgba(196,111,64,.06), transparent 55%);
+    background-attachment:fixed;
+  }
+  body::before{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:1; opacity:.035;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .wrap{max-width:1080px; margin:0 auto; padding:0 28px; position:relative; z-index:2}
+
+  /* ---------- HERO ---------- */
+  .hero{padding:96px 0 72px; border-bottom:1px solid var(--border); position:relative}
+  .eyebrow{font-family:var(--mono); font-size:.72rem; letter-spacing:.32em; text-transform:uppercase;
+    color:var(--amber); display:flex; align-items:center; gap:14px}
+  .eyebrow::before{content:""; width:34px; height:1px; background:var(--amber)}
+  .rhino{margin:30px 0 22px}
+  .rhino svg{width:62px; height:62px; fill:var(--amber)}
+  h1{font-family:var(--display); font-weight:600; font-size:clamp(2.6rem,6vw,4.4rem);
+    line-height:1.02; letter-spacing:-.015em; color:var(--cream); max-width:16ch}
+  h1 em{font-style:italic; color:var(--amber-bright)}
+  .sub{margin-top:26px; max-width:60ch; color:var(--cream-dim); font-size:1.08rem}
+  .meta{margin-top:42px; display:flex; flex-wrap:wrap; gap:34px}
+  .meta div{font-size:.82rem}
+  .meta .k{font-family:var(--mono); font-size:.66rem; letter-spacing:.18em; text-transform:uppercase; color:var(--cream-faint)}
+  .meta .v{color:var(--cream); margin-top:4px; font-weight:500}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:68px 0; border-bottom:1px solid var(--border-soft)}
+  .sec-head{display:flex; align-items:baseline; gap:18px; margin-bottom:34px}
+  .sec-num{font-family:var(--mono); font-size:.8rem; color:var(--amber); font-weight:600; padding-top:6px}
+  h2{font-family:var(--display); font-weight:600; font-size:clamp(1.7rem,3.4vw,2.5rem);
+    letter-spacing:-.01em; line-height:1.08}
+  h3{font-family:var(--display); font-weight:600; font-size:1.28rem; color:var(--cream); margin:34px 0 14px; letter-spacing:-.005em}
+  h4{font-family:var(--mono); font-size:.72rem; letter-spacing:.2em; text-transform:uppercase; color:var(--amber); margin:0 0 14px}
+  p{margin-bottom:16px; color:var(--cream-dim)}
+  p strong, li strong{color:var(--cream); font-weight:600}
+  .lead{font-size:1.12rem; color:var(--cream); max-width:64ch}
+  a{color:var(--amber-bright); text-decoration:none}
+
+  /* ---------- METRIC CARDS ---------- */
+  .metrics{display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin:8px 0}
+  .metric{background:linear-gradient(160deg,var(--surface),var(--bg-2)); border:1px solid var(--border);
+    border-radius:14px; padding:24px 20px; position:relative; overflow:hidden}
+  .metric::after{content:""; position:absolute; top:0; left:0; width:100%; height:2px;
+    background:linear-gradient(90deg,var(--amber),transparent)}
+  .metric .num{font-family:var(--display); font-size:2.1rem; font-weight:600; color:var(--amber-bright); line-height:1}
+  .metric .lab{font-family:var(--mono); font-size:.66rem; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--cream-faint); margin-top:12px}
+  .metric .note{font-size:.78rem; color:var(--cream-dim); margin-top:8px}
+
+  /* ---------- CALLOUTS ---------- */
+  .callout{border-left:3px solid var(--amber); background:linear-gradient(100deg,rgba(214,161,73,.08),transparent 70%);
+    padding:20px 24px; border-radius:0 12px 12px 0; margin:24px 0}
+  .callout.warn{border-color:var(--oxblood); background:linear-gradient(100deg,rgba(168,73,54,.10),transparent 70%)}
+  .callout.good{border-color:var(--sage); background:linear-gradient(100deg,rgba(138,164,95,.10),transparent 70%)}
+  .callout p:last-child{margin-bottom:0}
+  .callout .tag{font-family:var(--mono); font-size:.66rem; letter-spacing:.2em; text-transform:uppercase;
+    color:var(--amber); display:block; margin-bottom:8px}
+  .callout.warn .tag{color:var(--oxblood)}
+  .callout.good .tag{color:var(--sage)}
+
+  /* ---------- TABLES ---------- */
+  .tbl-wrap{overflow-x:auto; margin:22px 0; border:1px solid var(--border); border-radius:14px}
+  table{width:100%; border-collapse:collapse; font-size:.9rem; min-width:560px}
+  thead th{background:var(--surface-2); font-family:var(--mono); font-size:.66rem; letter-spacing:.12em;
+    text-transform:uppercase; color:var(--amber); text-align:left; padding:14px 16px; font-weight:600;
+    border-bottom:1px solid var(--border)}
+  tbody td{padding:13px 16px; border-bottom:1px solid var(--border-soft); color:var(--cream-dim)}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr:hover{background:rgba(214,161,73,.04)}
+  td.kw{color:var(--cream); font-weight:500}
+  td .mono,.mono{font-family:var(--mono); font-size:.84rem}
+  .up{color:var(--sage); font-family:var(--mono); font-size:.82rem}
+  .down{color:var(--oxblood); font-family:var(--mono); font-size:.82rem}
+  .pill{display:inline-block; font-family:var(--mono); font-size:.6rem; letter-spacing:.1em; text-transform:uppercase;
+    padding:3px 9px; border-radius:20px; border:1px solid var(--border); color:var(--cream-dim); white-space:nowrap}
+  .pill.hi{border-color:var(--amber-deep); color:var(--amber-bright)}
+  .pill.med{border-color:var(--copper); color:var(--copper)}
+  .pill.lo{border-color:var(--cream-faint); color:var(--cream-faint)}
+
+  /* ---------- P&L WATERFALL ---------- */
+  .waterfall{display:grid; gap:2px; margin:22px 0; background:var(--border); border:1px solid var(--border);
+    border-radius:14px; overflow:hidden}
+  .wf-row{display:grid; grid-template-columns:1fr auto auto; align-items:center; background:var(--surface); padding:15px 22px; gap:16px}
+  .wf-row .lbl{color:var(--cream-dim)}
+  .wf-row .lbl b{color:var(--cream)}
+  .wf-row .amt{font-family:var(--mono); font-size:.98rem; text-align:right; min-width:84px}
+  .wf-row .bar{height:8px; border-radius:4px; min-width:40px}
+  .wf-row.minus .amt{color:var(--copper)}
+  .wf-row.total{background:linear-gradient(120deg,rgba(214,161,73,.14),var(--surface-2)); padding:20px 22px}
+  .wf-row.total .lbl b{font-family:var(--display); font-size:1.15rem; color:var(--cream)}
+  .wf-row.total .amt{font-family:var(--display); font-size:1.5rem; color:var(--amber-bright); font-weight:600}
+
+  /* ---------- SCENARIO CARDS ---------- */
+  .scenarios{display:grid; grid-template-columns:repeat(2,1fr); gap:16px; margin:22px 0}
+  .scn{background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:22px}
+  .scn.rec{border-color:var(--amber); box-shadow:0 0 0 1px rgba(214,161,73,.3), 0 14px 40px -20px rgba(214,161,73,.4)}
+  .scn .scn-top{display:flex; justify-content:space-between; align-items:center; margin-bottom:14px}
+  .scn .scn-name{font-family:var(--display); font-size:1.12rem; color:var(--cream); font-weight:600}
+  .scn .badge{font-family:var(--mono); font-size:.58rem; letter-spacing:.12em; text-transform:uppercase;
+    background:var(--amber); color:#1a1308; padding:4px 9px; border-radius:20px; font-weight:600}
+  .scn-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px 18px; margin-top:6px}
+  .scn-grid .c .l{font-family:var(--mono); font-size:.62rem; letter-spacing:.1em; text-transform:uppercase; color:var(--cream-faint)}
+  .scn-grid .c .n{font-family:var(--mono); font-size:1.12rem; color:var(--cream); margin-top:2px}
+  .scn-grid .c .n.amber{color:var(--amber-bright)}
+
+  /* ---------- BUDGET BARS ---------- */
+  .budget{margin:24px 0; display:grid; gap:12px}
+  .bud-row{display:grid; grid-template-columns:230px 1fr 64px; align-items:center; gap:16px}
+  .bud-row .bn{font-size:.9rem; color:var(--cream)}
+  .bud-row .bn small{display:block; color:var(--cream-faint); font-family:var(--mono); font-size:.64rem; letter-spacing:.08em; text-transform:uppercase; margin-top:2px}
+  .bud-track{height:26px; background:var(--bg-2); border-radius:7px; overflow:hidden; border:1px solid var(--border-soft)}
+  .bud-fill{height:100%; border-radius:6px; background:linear-gradient(90deg,var(--amber-deep),var(--amber-bright));
+    display:flex; align-items:center; transform-origin:left; animation:grow 1.1s cubic-bezier(.2,.8,.2,1) both}
+  .bud-fill.sp2{background:linear-gradient(90deg,#8a5a28,var(--copper))}
+  .bud-fill.sb{background:linear-gradient(90deg,#6e4a7a,#a878b4)}
+  .bud-fill.sd{background:linear-gradient(90deg,#3f6a6a,#5fa0a0)}
+  .bud-row .bv{font-family:var(--mono); font-size:.92rem; color:var(--amber-bright); text-align:right}
+  @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+  /* ---------- TIMELINE ---------- */
+  .timeline{position:relative; margin:30px 0 6px; padding-left:8px}
+  .tl-item{position:relative; padding:0 0 34px 40px; border-left:2px solid var(--border)}
+  .tl-item:last-child{border-left-color:transparent; padding-bottom:0}
+  .tl-item::before{content:""; position:absolute; left:-9px; top:2px; width:16px; height:16px; border-radius:50%;
+    background:var(--bg); border:2px solid var(--amber)}
+  .tl-item.m4::before{background:var(--amber); box-shadow:0 0 0 5px rgba(214,161,73,.18)}
+  .tl-mo{font-family:var(--mono); font-size:.7rem; letter-spacing:.18em; text-transform:uppercase; color:var(--amber); margin-bottom:6px}
+  .tl-item h3{margin:0 0 8px; font-size:1.18rem}
+  .tl-chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+  .chip{font-family:var(--mono); font-size:.66rem; padding:5px 11px; border-radius:6px; background:var(--surface-2);
+    color:var(--cream-dim); border:1px solid var(--border-soft)}
+  .chip b{color:var(--amber-bright); font-weight:500}
+
+  /* ---------- LISTS ---------- */
+  ul.clean{list-style:none; margin:14px 0}
+  ul.clean li{position:relative; padding:7px 0 7px 26px; color:var(--cream-dim); border-bottom:1px solid var(--border-soft)}
+  ul.clean li:last-child{border-bottom:none}
+  ul.clean li::before{content:""; position:absolute; left:2px; top:15px; width:7px; height:7px; border-radius:50%; background:var(--amber)}
+  ul.clean li::marker{content:""}
+
+  .two-col{display:grid; grid-template-columns:1fr 1fr; gap:30px}
+  .footer{padding:54px 0 70px; text-align:center}
+  .footer .rhino svg{width:40px;height:40px}
+  .footer p{color:var(--cream-faint); font-size:.82rem; font-family:var(--mono); letter-spacing:.08em}
+
+  /* reveal animation */
+  .reveal{opacity:0; transform:translateY(22px); transition:opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1)}
+  .reveal.in{opacity:1; transform:none}
+
+  @media(max-width:860px){
+    .metrics{grid-template-columns:repeat(2,1fr)}
+    .scenarios{grid-template-columns:1fr}
+    .two-col{grid-template-columns:1fr; gap:8px}
+    .bud-row{grid-template-columns:1fr 70px; }
+    .bud-track{display:none}
+  }
+  @media(max-width:560px){
+    .metrics{grid-template-columns:1fr}
+    .wrap{padding:0 18px}
+    .hero{padding:60px 0 48px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===================== HERO ===================== -->
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Amazon PPC Launch Strategy &nbsp;·&nbsp; Prepared by AMZ One Step</div>
+    <div class="rhino">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M14 62c-3-8 1-16 6-19 1-6 6-11 13-12 5-7 14-9 22-6 4-4 11-4 14 1 6 0 10 5 9 11 4 2 6 7 4 11l8-3-3 8c2 3 1 7-2 9-1 5-6 8-11 7l-4 6c1 4-1 8-5 9-1 4-6 6-10 4-3 2-8 1-10-2-5 1-10-2-11-7-6-1-10-6-10-12-2-2-3-5-3-8zm49-23c-2 0-3 1-3 3s1 3 3 3 3-1 3-3-1-3-3-3z"/></svg>
+    </div>
+    <h1>The Amber Rhino<br><em>Launch &amp; Profitability Plan</em></h1>
+    <p class="sub">A complete go-to-market PPC strategy for the 20&nbsp;oz Insulated Stainless Steel Cocktail Shaker — unit economics, competitive positioning, keyword architecture, and a four-month roadmap to organic rank and sustained break-even.</p>
+    <div class="meta">
+      <div><div class="k">Prepared For</div><div class="v">The Amber Rhino — Ryan Beck</div></div>
+      <div><div class="k">Product</div><div class="v">Insulated Cocktail Shaker, 20 oz</div></div>
+      <div><div class="k">List Price</div><div class="v">$28.99</div></div>
+      <div><div class="k">Ad Budget</div><div class="v">$1,000 / mo (Months 1–2)</div></div>
+      <div><div class="k">Primary Goal</div><div class="v">Organic rank + break-even ASAP</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== 1. EXEC SUMMARY ===================== -->
+<section class="reveal">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">01</span><h2>The Verdict</h2></div>
+    <p class="lead">This is a winnable launch in a small, premium, gift-driven niche. The product sits in the insulated cocktail-shaker tier where established sellers move 150–580 units a month at $30–40, review barriers are beatable (hundreds, not tens of thousands), and — critically — <strong>no competitor owns the "bourbon &amp; cigar gift" identity that The Amber Rhino is built around.</strong> That is our wedge.</p>
+    <div class="metrics" style="margin-top:30px">
+      <div class="metric"><div class="num">$12.01</div><div class="lab">Margin / unit before ads</div><div class="note">41.4% contribution at $28.99</div></div>
+      <div class="metric"><div class="num">~41%</div><div class="lab">Break-even ACoS</div><div class="note">Our profitability line</div></div>
+      <div class="metric"><div class="num">Month&nbsp;4</div><div class="lab">Sustained break-even</div><div class="note">Organic rank holding</div></div>
+      <div class="metric"><div class="num">+21%</div><div class="lab">"Insulated cocktail shaker"</div><div class="note">Bullseye term, trending up</div></div>
+    </div>
+    <div class="callout good" style="margin-top:28px">
+      <span class="tag">What we are committing to</span>
+      <p>A lean, efficiency-first launch that prioritises <strong>organic ranking</strong> on high-relevance, low-competition keywords. Month&nbsp;1 is a planned investment; the plan drives blended TACoS under ~40% by Month&nbsp;4 so the listing sustains itself with reduced reliance on paid spend. With stock secured and discounts available, the path is clear.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 2. PROFITABILITY ===================== -->
+<section class="reveal">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">02</span><h2>Profitability Analysis</h2></div>
+    <p>Every decision in this plan is anchored to one number: the <strong>margin per unit before advertising</strong>. This is the cash available to invest in ads, discounts, and profit. Figures below use the confirmed Seller Central fees and landed cost.</p>
+
+    <h4>Unit economics at $28.99 (per unit)</h4>
+    <div class="waterfall">
+      <div class="wf-row"><div class="lbl"><b>Sale price</b></div><div class="bar" style="background:var(--amber);width:100%"></div><div class="amt" style="color:var(--cream)">$28.99</div></div>
+      <div class="wf-row minus"><div class="lbl">Referral fee (12%)</div><div class="bar" style="background:var(--copper);width:30%"></div><div class="amt">– $3.48</div></div>
+      <div class="wf-row minus"><div class="lbl">FBA fulfillment</div><div class="bar" style="background:var(--copper);width:41%"></div><div class="amt">– $4.76</div></div>
+      <div class="wf-row minus"><div class="lbl">Storage + inbound placement</div><div class="bar" style="background:var(--copper);width:5%"></div><div class="amt">– $0.49</div></div>
+      <div class="wf-row minus"><div class="lbl">COGS — landed (mfg + freight)</div><div class="bar" style="background:#7a4a2c;width:71%"></div><div class="amt">– $8.25</div></div>
+      <div class="wf-row total"><div class="lbl"><b>Margin before ads</b></div><div class="bar" style="background:var(--sage);width:auto"></div><div class="amt">$12.01</div></div>
+    </div>
+    <div class="two-col" style="margin-top:8px">
+      <div>
+        <p><strong>Contribution margin: 41.4%.</strong> Of every $28.99 sale, $12.01 remains after Amazon takes $8.73 and the unit costs $8.25 to land. This is healthy for the category and gives real room to advertise.</p>
+      </div>
+      <div>
+        <p><strong>Break-even ACoS ≈ 41%.</strong> Any individual order acquired below 41% ACoS is profitable. Below ~30% blended TACoS the product is comfortably in the black; at launch we deliberately run hotter to buy rank.</p>
+      </div>
+    </div>
+
+    <h3>Pricing &amp; discount scenarios</h3>
+    <p>We are open to launch discounts or a price adjustment. The trade-off is simple: discounts lift conversion (vital with zero reviews) but compress margin and tighten the break-even line. Our recommendation is to <strong>hold list price at $28.99 and run a 10% launch coupon</strong> — it shows a visible savings badge that boosts early click-through and conversion, while preserving a strong $9.46 margin. We advise against a permanent drop below ~$26.99.</p>
+    <div class="scenarios">
+      <div class="scn">
+        <div class="scn-top"><div class="scn-name">A · List, no discount</div></div>
+        <div class="scn-grid">
+          <div class="c"><div class="l">Effective price</div><div class="n">$28.99</div></div>
+          <div class="c"><div class="l">Margin before ads</div><div class="n amber">$12.01</div></div>
+          <div class="c"><div class="l">Contribution</div><div class="n">41.4%</div></div>
+          <div class="c"><div class="l">Break-even ACoS</div><div class="n">41.4%</div></div>
+        </div>
+      </div>
+      <div class="scn rec">
+        <div class="scn-top"><div class="scn-name">B · 10% launch coupon</div><span class="badge">Recommended</span></div>
+        <div class="scn-grid">
+          <div class="c"><div class="l">Effective price</div><div class="n">$26.09</div></div>
+          <div class="c"><div class="l">Margin before ads</div><div class="n amber">$9.46</div></div>
+          <div class="c"><div class="l">Contribution</div><div class="n">36.3%</div></div>
+          <div class="c"><div class="l">Break-even ACoS</div><div class="n">36.3%</div></div>
+        </div>
+      </div>
+      <div class="scn">
+        <div class="scn-top"><div class="scn-name">C · Price drop to $24.99</div></div>
+        <div class="scn-grid">
+          <div class="c"><div class="l">Effective price</div><div class="n">$24.99</div></div>
+          <div class="c"><div class="l">Margin before ads</div><div class="n amber">$8.49</div></div>
+          <div class="c"><div class="l">Contribution</div><div class="n">34.0%</div></div>
+          <div class="c"><div class="l">Break-even ACoS</div><div class="n">34.0%</div></div>
+        </div>
+      </div>
+      <div class="scn">
+        <div class="scn-top"><div class="scn-name">D · $24.99 + 10% coupon</div></div>
+        <div class="scn-grid">
+          <div class="c"><div class="l">Effective price</div><div class="n">$22.49</div></div>
+          <div class="c"><div class="l">Margin before ads</div><div class="n amber">$6.29</div></div>
+          <div class="c"><div class="l">Contribution</div><div class="n">28.0%</div></div>
+          <div class="c"><div class="l">Break-even ACoS</div><div class="n">28.0%</div></div>
+        </div>
+      </div>
+    </div>
+    <p style="font-size:.82rem;color:var(--cream-faint)">Fixed costs (fulfillment, storage, inbound) held constant across scenarios; referral fee scales with selling price per the Seller Central revenue calculator.</p>
+
+    <h3>Grounding the numbers — recent-launch benchmarks</h3>
+    <p>Before projecting, we anchored to insulated cocktail shakers that actually launched within the last ~6 months. This is the realistic gravity for a new entrant — not the established leaders doing 500+ units a month after years on the platform.</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Recent launch</th><th>Price</th><th>Age</th><th>Units / mo</th><th>Reviews</th><th>Read</th></tr></thead>
+        <tbody>
+          <tr><td class="kw">MeowvCraft</td><td class="mono">$32.39</td><td class="mono">5.0 mo</td><td class="mono">~198</td><td class="mono">12</td><td>Strong volume on heavy ads despite few reviews — the upside case</td></tr>
+          <tr><td class="kw">Nitial</td><td class="mono">$37.99</td><td class="mono">7.1 mo</td><td class="mono">~101</td><td class="mono">111</td><td>The steady, realistic benchmark</td></tr>
+          <tr><td class="kw">Bare Barrel</td><td class="mono">$44.99</td><td class="mono">4.2 mo</td><td class="mono">~11</td><td class="mono">546*</td><td>Stalled — a reminder this isn't automatic</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:.82rem;color:var(--cream-faint)">Median recent launch ≈ 100 units/mo, typically reached around month 5–7. *Bare Barrel's review count reflects a parent-listing rollup. Source: Helium 10 Xray.</p>
+    <div class="callout">
+      <span class="tag">Our realistic target</span>
+      <p>We aim to <strong>approach the recent-launch median (~100 units/mo) by Month&nbsp;4</strong> — a faster ramp than Nitial's seven months, justified by our lower price ($28.99 vs $37–45), 30 Vine units seeding reviews early, and aggressive paid push. MeowvCraft's ~198/mo is the upside, not the promise. We are deliberately <strong>not</strong> forecasting the 200–500/mo range of the entrenched leaders.</p>
+    </div>
+
+    <h3>Four-month projection — $1,000 / mo</h3>
+    <p>Modelled at the recommended launch configuration: $28.99 list with a 10% coupon in Months 1–2 (≈$9.46 margin/unit), coupon phased out in Months 3–4 ($12.01 margin/unit) as reviews carry conversion. Vine costs 30 units of inventory (≈$248 at landed cost) as a one-time Month-1 launch cost. These are realistic working targets, not guarantees — organic outcomes depend on conversion we cannot fully predict.</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Metric</th><th>M1 · Ignition</th><th>M2 · Traction</th><th>M3 · Efficiency</th><th>M4 · Sustain</th></tr></thead>
+        <tbody>
+          <tr><td class="kw">Ad spend</td><td class="mono">$1,000</td><td class="mono">$1,000</td><td class="mono">$1,000</td><td class="mono">$1,000</td></tr>
+          <tr><td class="kw">Total units sold</td><td class="mono">~45</td><td class="mono">~70</td><td class="mono">~90</td><td class="mono">~110</td></tr>
+          <tr><td class="kw">— of which organic</td><td class="mono">~2</td><td class="mono">~14</td><td class="mono">~27</td><td class="mono">~35</td></tr>
+          <tr><td class="kw">Reviews (cumulative)</td><td class="mono">~30</td><td class="mono">~40</td><td class="mono">~55</td><td class="mono">~75</td></tr>
+          <tr><td class="kw">Blended ACoS</td><td class="mono">~90%</td><td class="mono">~68%</td><td class="mono">~55%</td><td class="mono">~46%</td></tr>
+          <tr><td class="kw">TACoS</td><td class="mono">~84%</td><td class="mono">~55%</td><td class="mono">~38%</td><td class="mono">~31%</td></tr>
+          <tr><td class="kw">Revenue</td><td class="mono">~$1,174</td><td class="mono">~$1,826</td><td class="mono">~$2,609</td><td class="mono">~$3,189</td></tr>
+          <tr><td class="kw">Margin before ads</td><td class="mono">~$426</td><td class="mono">~$662</td><td class="mono">~$1,081</td><td class="mono">~$1,321</td></tr>
+          <tr><td class="kw">Net after ads <span style="color:var(--cream-faint);font-size:.8em">(M1 incl. Vine)</span></td><td class="down">– $822</td><td class="down">– $338</td><td class="up">+ $81</td><td class="up">+ $321</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout">
+      <span class="tag">How to read this</span>
+      <p>Months 1–2 are a deliberate launch investment — we are buying organic position and the first reviews, so spend exceeds margin. <strong>Monthly break-even is crossed around Month&nbsp;3</strong>, with light profit by Month&nbsp;4 as organic orders climb from ~2 to ~35/mo and blended TACoS falls from ~84% to ~31%. The upfront investment (~$1,160 across Months 1–2) is recouped over the months that follow as organic share keeps compounding. If results track toward the MeowvCraft case rather than the median, the timeline pulls forward.</p>
+    </div>
+    <div class="callout good">
+      <span class="tag">Budget note</span>
+      <p>This plan is built around a firm <strong>$1,000/mo</strong> for now. If Month-2 signals are strong, we may increase spend from Month&nbsp;3 to accelerate the ramp — but nothing here assumes that. The numbers stand on $1,000/mo alone.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 3. MARKET ===================== -->
+<section class="reveal">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">03</span><h2>Market &amp; Competitive Landscape</h2></div>
+    <p>The "cocktail shaker" search space is large but splits into three very different products: cheap $9–15 two-piece Boston tins (huge volume, different buyer), protein/gym shakers, and the <strong>insulated double-wall travel shaker</strong> — our actual lane. We compete only within that third tier, against a short list of established names.</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Competitor</th><th>Price</th><th>Units / mo</th><th>Reviews</th><th>Read</th></tr></thead>
+        <tbody>
+          <tr><td class="kw">Elevated Craft</td><td class="mono">$75.00</td><td class="mono">~824</td><td class="mono">2,937</td><td>Premium leader — brand + external traffic. Not our fight.</td></tr>
+          <tr><td class="kw">Lexenic</td><td class="mono">$37.99</td><td class="mono">~576</td><td class="mono">556</td><td>Value-quality leader — <strong>the one we undercut at $28.99</strong></td></tr>
+          <tr><td class="kw">Ice Shaker</td><td class="mono">$34.99</td><td class="mono">~150 ea</td><td class="mono">96–418</td><td>Shark Tank brand; modest per-SKU volume</td></tr>
+          <tr><td class="kw">magcheer</td><td class="mono">$39.99</td><td class="mono">~298</td><td class="mono">370</td><td>Mid-tier, beatable</td></tr>
+          <tr><td class="kw">BrüMate</td><td class="mono">$34.99</td><td class="mono">~158</td><td class="mono">1,392</td><td>Drinkware brand crossover</td></tr>
+          <tr><td class="kw">Unbranded incumbent</td><td class="mono">$24.99</td><td class="mono">~404</td><td class="mono">1,960</td><td>Old, cheap, entrenched on price</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="two-col">
+      <div class="callout">
+        <span class="tag">The opportunity</span>
+        <p>Tier sells <strong>150–580 units/mo at $30–40</strong> with beatable review counts. At $28.99 we are the most accessible quality-positioned entry — under Lexenic and Ice Shaker, above the disposable tins.</p>
+      </div>
+      <div class="callout warn">
+        <span class="tag">The honest constraint</span>
+        <p>This is a <strong>niche within a niche</strong>. Precise-intent demand ("insulated cocktail shaker") is ~1,200 searches/mo. Volume requires climbing the broader cocktail terms. Expectations are set to a steady, sustainable build — not a hockey stick.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 4. POSITIONING ===================== -->
+<section class="reveal">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">04</span><h2>Positioning &amp; Offer Strategy</h2></div>
+    <p class="lead">The Amber Rhino is not "a shaker." The rhino engraving, the matte-black premium finish, the strainer + travel lid, and the "for The Bourbon, The Bar and The Cigar" card make this a <strong>men's bourbon / cigar gift</strong>. That identity is the moat — it lets us escape price comparison against $12.99 tins and justify $28.99.</p>
+    <h3>How we put the moat to work in PPC</h3>
+    <p>Our scope is paid advertising — we don't touch the listing, and it's in good shape. What the gift identity gives us is a sharper way to spend: it tells us which keywords to chase and what story the Sponsored Brands creative should tell.</p>
+    <ul class="clean">
+      <li><strong>Fund the gifting keyword bucket.</strong> Terms like <em>espresso martini gifts</em>, <em>whiskey set</em>, and <em>decanter sets for men</em> reach buyers in gift-shopping mode, where a distinctive bourbon-themed shaker converts far better than it would against price-shopping "cocktail shaker" traffic.</li>
+      <li><strong>Lean the SB creative into the identity.</strong> The Sponsored Brands headline and video — which we control — foreground the insulated-cocktail + bourbon/cigar gift angle, so our ads stand apart from generic shakers in the same results.</li>
+      <li><strong>Win the feature-match terms.</strong> The built-in strainer and travel-lid mean <em>cocktail shaker with strainer</em> and <em>drink shaker</em> are perfect, low-competition relevance plays we can rank on quickly.</li>
+    </ul>
+    <div class="callout">
+      <span class="tag">Price as the accessible premium</span>
+      <p>At <strong>$28.99</strong> we undercut the quality tier (Lexenic $38, Ice Shaker $35) while staying clear of the commodity tin segment — the most accessible quality-positioned entry in the lane. A 10% launch coupon adds urgency and lifts early conversion without eroding the premium positioning.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 5. KEYWORDS ===================== -->
+<section class="reveal">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">05</span><h2>Keyword Strategy</h2></div>
+    <p>Drawn from three competitor Cerebro pulls. The organic-rank engine is the <strong>low-title-density mid-tail</strong>: high-relevance terms few competitors have optimised in their titles, where a relevant new listing with sales velocity can rank organically fast. Per the agreed approach, terms under 1,000 SV are kept low-priority in harvest campaigns only.</p>
+
+    <h4>Tier 1 — Hero / organic-rank engine</h4>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Keyword</th><th>Search Vol</th><th>Trend</th><th>Sugg. Bid</th><th>Title Density</th><th>Priority</th></tr></thead>
+        <tbody>
+          <tr><td class="kw">drink shaker</td><td class="mono">8,732</td><td class="up">+5</td><td class="mono">$1.04</td><td class="mono">10</td><td><span class="pill hi">High</span></td></tr>
+          <tr><td class="kw">martini shaker</td><td class="mono">6,999</td><td class="up">+7</td><td class="mono">$1.26</td><td class="mono">26</td><td><span class="pill hi">High</span></td></tr>
+          <tr><td class="kw">insulated shaker bottle</td><td class="mono">4,469</td><td class="up">+2</td><td class="mono">$0.66</td><td class="mono">1</td><td><span class="pill hi">High</span></td></tr>
+          <tr><td class="kw">cocktail mixers</td><td class="mono">4,426</td><td class="up">+12</td><td class="mono">$1.19</td><td class="mono">3</td><td><span class="pill hi">High</span></td></tr>
+          <tr><td class="kw">bar shaker</td><td class="mono">3,298</td><td class="up">+7</td><td class="mono">$1.07</td><td class="mono">7</td><td><span class="pill hi">High</span></td></tr>
+          <tr><td class="kw">drink shakers cocktail</td><td class="mono">3,298</td><td class="up">+3</td><td class="mono">$1.15</td><td class="mono">0</td><td><span class="pill hi">High</span></td></tr>
+          <tr><td class="kw">cocktail shaker with strainer</td><td class="mono">2,079</td><td class="up">+13</td><td class="mono">$1.28</td><td class="mono">1</td><td><span class="pill hi">High</span></td></tr>
+          <tr><td class="kw">drink mixers for cocktails</td><td class="mono">1,848</td><td class="up">+17</td><td class="mono">$1.51</td><td class="mono">1</td><td><span class="pill med">Med</span></td></tr>
+          <tr><td class="kw">insulated cocktail shaker</td><td class="mono">1,229</td><td class="up">+21</td><td class="mono">$1.13</td><td class="mono">11</td><td><span class="pill hi">Bullseye</span></td></tr>
+          <tr><td class="kw">cocktail shaker <span style="color:var(--cream-faint)">(rank ambition)</span></td><td class="mono">44,374</td><td class="up">+3</td><td class="mono">$1.17</td><td class="mono">45</td><td><span class="pill med">Med</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>Tier 2 — Gifting (the moat)</h4>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Keyword</th><th>Search Vol</th><th>Sugg. Bid</th><th>Angle</th></tr></thead>
+        <tbody>
+          <tr><td class="kw">espresso martini gifts</td><td class="mono">4,488</td><td class="mono">$0.86</td><td>On-theme, low competition</td></tr>
+          <tr><td class="kw">whiskey stones</td><td class="mono">4,040</td><td class="mono">$0.99</td><td>Same bourbon buyer — strong SD/complementary target</td></tr>
+          <tr><td class="kw">decanter sets for men</td><td class="mono">2,492</td><td class="mono">$0.88</td><td>Men's bar-gift adjacency</td></tr>
+          <tr><td class="kw">whiskey set</td><td class="mono">1,848</td><td class="mono">$1.27</td><td>Bourbon enthusiast</td></tr>
+          <tr><td class="kw">margarita gifts</td><td class="mono">1,047</td><td class="mono">$0.67</td><td>Cheap, relevant</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>Tier 3 — Brand / Product-Targeting conquest</h4>
+    <p>Place ads directly on competitor detail pages and against crossover brand demand. Both target ASINs (<span class="mono">B0GG8RLMDK</span>, <span class="mono">B0F9ZP79VY</span>) are confirmed insulated drinkware/shakers in the premium-brand neighbourhood — ideal conquest targets.</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Target</th><th>Type</th><th>Signal</th><th>Note</th></tr></thead>
+        <tbody>
+          <tr><td class="kw">BrüMate / Yeti / Ice Shaker ASINs</td><td>SP Product Targeting</td><td class="mono">High relevance</td><td>Direct conquest of insulated-shaker buyers</td></tr>
+          <tr><td class="kw">Lexenic, Elevated Craft ASINs</td><td>SP Product Targeting</td><td class="mono">High relevance</td><td>Tier rivals</td></tr>
+          <tr><td class="kw">B0GG8RLMDK · B0F9ZP79VY</td><td>SP Product Targeting</td><td class="mono">Priority target</td><td>Confirmed conquest priorities</td></tr>
+          <tr><td class="kw">stanley shaker bottle</td><td>SP Broad (capped test)</td><td class="up">+214 trend</td><td>Explosive crossover demand — protein-leaning, so tight ACoS guard</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 6. CAMPAIGNS ===================== -->
+<section class="reveal">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">06</span><h2>Campaign Architecture &amp; Budget</h2></div>
+    <p>Six concentrated campaigns rather than a thin spread — roughly 75% of spend on Sponsored Products (the engine of organic rank), with Sponsored Brands and Sponsored Display as support. Budget allocation for the $1,000/mo Months 1–2 window:</p>
+    <div class="budget">
+      <div class="bud-row"><div class="bn">SP · Hero Rank <small>Exact — Tier 1</small></div><div class="bud-track"><div class="bud-fill" style="width:100%; animation-delay:.05s"></div></div><div class="bv">$380</div></div>
+      <div class="bud-row"><div class="bn">SP · Brand / PT Conquest <small>Product targeting</small></div><div class="bud-track"><div class="bud-fill sp2" style="width:39%; animation-delay:.12s"></div></div><div class="bv">$150</div></div>
+      <div class="bud-row"><div class="bn">SB · Brand Video <small>Hero + gifting terms</small></div><div class="bud-track"><div class="bud-fill sb" style="width:39%; animation-delay:.19s"></div></div><div class="bv">$150</div></div>
+      <div class="bud-row"><div class="bn">SD · Retarget + Complementary <small>Views + whiskey-stones PT</small></div><div class="bud-track"><div class="bud-fill sd" style="width:34%; animation-delay:.26s"></div></div><div class="bv">$130</div></div>
+      <div class="bud-row"><div class="bn">SP · Gifting <small>Exact + Phrase — Tier 2</small></div><div class="bud-track"><div class="bud-fill sp2" style="width:29%; animation-delay:.33s"></div></div><div class="bv">$110</div></div>
+      <div class="bud-row"><div class="bn">SP · Discovery <small>Auto + Broad harvest</small></div><div class="bud-track"><div class="bud-fill" style="width:21%; animation-delay:.40s"></div></div><div class="bv">$80</div></div>
+    </div>
+    <h3>Match-type &amp; bidding logic</h3>
+    <div class="two-col">
+      <div>
+        <ul class="clean">
+          <li><strong>SP Exact</strong> carries the hero terms we must rank — tight control, the rank engine.</li>
+          <li><strong>SP Phrase / Broad + Auto</strong> mine new search terms; winners graduate into Exact, losers become negatives.</li>
+          <li><strong>SP Product Targeting</strong> conquers competitor and our target ASINs.</li>
+        </ul>
+      </div>
+      <div>
+        <ul class="clean">
+          <li><strong>Bids:</strong> medium across the board, stepped slightly higher on Tier-1 Exact in Month 1 to win position, then trimmed toward efficiency as reviews and rank build.</li>
+          <li><strong>SB Video</strong> tells the bourbon/cigar gift story (requires Brand Registry — confirmed ✓).</li>
+          <li><strong>SD Retargeting</strong> recaptures the many shoppers who bounce on a zero-review listing.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 7. ROADMAP ===================== -->
+<section class="reveal">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">07</span><h2>Four-Month Roadmap</h2></div>
+    <p>Organic rank is the spine of this plan. Paid sales velocity on low-title-density hero terms lifts organic position; organic share then grows and blended TACoS falls below the ~40% line.</p>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-mo">Month 1 · Ignition</div>
+        <h3>Index, seed reviews, claim sponsored position</h3>
+        <p>Enroll 30 units in Vine day one. Launch SP Hero + Conquest + SB Video with the 10% coupon live. Accept high ACoS — we are buying rank and the first reviews, almost entirely on paid traffic.</p>
+        <div class="tl-chips"><span class="chip">Reviews <b>→ ~30</b></span><span class="chip">Units <b>~45</b></span><span class="chip">TACoS <b>~84%</b></span><span class="chip">Net <b>–$822 (incl. Vine)</b></span></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-mo">Month 2 · Traction</div>
+        <h3>Conversion lifts as reviews land; first organic orders</h3>
+        <p>The ~30 Vine reviews lift conversion. Trim losing terms, let winners climb, graduate harvested long-tail into Exact. Organic begins contributing and blended TACoS roughly halves.</p>
+        <div class="tl-chips"><span class="chip">Reviews <b>~40</b></span><span class="chip">Units <b>~70</b></span><span class="chip">TACoS <b>~55%</b></span><span class="chip">Net <b>–$338</b></span></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-mo">Month 3 · Efficiency</div>
+        <h3>Organic rank emerging; monthly break-even crossed</h3>
+        <p>Step bids down toward efficiency and phase out the coupon. Organic orders (~27/mo) now carry a real share. If Month-2 signals are strong, spend may be increased here — not assumed.</p>
+        <div class="tl-chips"><span class="chip">Reviews <b>~55</b></span><span class="chip">Units <b>~90</b></span><span class="chip">TACoS <b>~38%</b></span><span class="chip">Net <b>+$81</b></span></div>
+      </div>
+      <div class="tl-item m4">
+        <div class="tl-mo">Month 4 · Sustain</div>
+        <h3>Organic established · blended TACoS ~31%</h3>
+        <p>Organic position holds on 2–3 hero terms plus the gifting cluster; paid spend increasingly defends rather than drives. Approaching the ~100/mo recent-launch median. <strong>Sustained monthly break-even with light profit.</strong></p>
+        <div class="tl-chips"><span class="chip">Reviews <b>~75</b></span><span class="chip">Units <b>~110</b></span><span class="chip">TACoS <b>~31%</b></span><span class="chip">Net <b>+$321</b></span></div>
+      </div>
+    </div>
+    <p style="font-size:.84rem;color:var(--cream-faint);margin-top:20px">These are realistic working targets grounded in recent-launch performance — not guarantees. Organic ranking and organic sales are the objective, but how quickly they establish depends on real-world conversion, which no forecast can fully predict. We manage to these numbers and report against them honestly each week.</p>
+  </div>
+</section>
+
+<!-- ===================== 8. PREREQS + KPIs ===================== -->
+<section class="reveal">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">08</span><h2>Prerequisites &amp; Success Metrics</h2></div>
+    <div class="two-col">
+      <div>
+        <h4>In place before launch</h4>
+        <ul class="clean">
+          <li><strong>Listing live</strong> on Amazon (in good shape — outside PPC scope).</li>
+          <li><strong>30 units enrolled in Vine</strong> day one for rapid first reviews (Brand Registry confirmed ✓).</li>
+          <li><strong>10% launch coupon</strong> active to lift early conversion.</li>
+          <li><strong>Continuous stock</strong> through Month 4 and beyond (no constraint — confirmed ✓).</li>
+          <li><strong>Campaign structure built</strong> and ready to switch on the moment the listing is buyable.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>What we track weekly</h4>
+        <ul class="clean">
+          <li><strong>Organic rank</strong> on the Tier-1 hero terms — the headline KPI.</li>
+          <li><strong>Blended TACoS</strong> trending toward ≤ 40%.</li>
+          <li><strong>Organic vs. paid order split</strong> — proof that organic is establishing.</li>
+          <li><strong>Review count &amp; velocity</strong> (Vine + organic).</li>
+          <li><strong>Search-term harvest</strong> — new winners promoted, waste negated.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout good">
+      <span class="tag">Bottom line</span>
+      <p>A disciplined, efficiency-first launch in a niche where the product is well-priced, the review barrier is beatable, and the gift identity is uncontested. With 30 Vine units seeding reviews and the $1,000/mo engine pointed at the right keywords, we target <strong>organic rank establishing on our hero terms and sustained monthly break-even by Month&nbsp;4</strong>, approaching the ~100-units/mo recent-launch median. These are realistic, grounded targets — the upside (toward ~200/mo) exists if conversion runs hot, and we'll report honestly against plan every week.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="rhino"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M14 62c-3-8 1-16 6-19 1-6 6-11 13-12 5-7 14-9 22-6 4-4 11-4 14 1 6 0 10 5 9 11 4 2 6 7 4 11l8-3-3 8c2 3 1 7-2 9-1 5-6 8-11 7l-4 6c1 4-1 8-5 9-1 4-6 6-10 4-3 2-8 1-10-2-5 1-10-2-11-7-6-1-10-6-10-12-2-2-3-5-3-8zm49-23c-2 0-3 1-3 3s1 3 3 3 3-1 3-3-1-3-3-3z" fill="#d6a149"/></svg></div>
+    <p>Prepared by AMZ One Step &nbsp;·&nbsp; PPC Management &nbsp;·&nbsp; The Amber Rhino &nbsp;·&nbsp; Confidential</p>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
